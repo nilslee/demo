@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demo</title>
+{{if .BaseURL}}<link rel="canonical" href="{{.BaseURL}}/">{{end}}
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<h1>demo</h1>
+<p class="visits"><span class="n">{{.Visits}}</span> visits{{if not .Counting}} <small>(the count starts when the database is ready)</small>{{end}}</p>
+<dl>
+<dt>Version</dt><dd>{{.Version}}</dd>
+<dt>Environment</dt><dd>{{.Env}}</dd>
+</dl>
+<p>A small Go app on a homelab Kubernetes cluster. It went from a merge in its repo through a
+signed GitOps gate, Argo CD and Crossplane to this page. The count lives in Postgres, and each
+pod writes it once every few seconds.</p>
+</main>
+<footer><a href="https://github.com/nilslee/demo">Source: nilslee/demo</a></footer>
+</body>
+</html>
